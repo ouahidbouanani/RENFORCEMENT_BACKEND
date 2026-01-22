@@ -1,0 +1,73 @@
+version: '3.9'
+
+services:
+  # Base de données MySQL
+  db:
+    image: mysql:8.0
+    container_name: form-admin-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: form_admin_pdf
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin123456
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - form-admin-network
+
+  # Backend NestJS
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: form-admin-backend
+    restart: on-failure
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: mysql://admin:admin123456@db:3306/form_admin_pdf
+      NODE_ENV: development
+      NODE_OPTIONS: "--max-old-space-size=512"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/dist:/app/dist
+      - /app/node_modules
+    command: npm run start:dev
+    networks:
+      - form-admin-network
+
+  # Frontend Vite React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: form-admin-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3001
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - form-admin-network
+
+volumes:
+  mysql_data:
+
+networks:
+  form-admin-network:
+    driver: bridge

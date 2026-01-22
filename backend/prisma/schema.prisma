@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Submission {
+  id                      Int      @id @default(autoincrement())
+  fullName                String   @db.VarChar(200)
+  email                   String   @db.VarChar(320)
+  department              String   @db.VarChar(120)
+  message                 String?  @db.Text
+  acceptedConfidentiality Boolean
+  acceptedTerms           Boolean
+  wantsNewsletter         Boolean  @default(false)
+  createdAt               DateTime @default(now())
+}
