@@ -109,6 +109,220 @@ const storageTemperatureOptions = [
   { value: 'OTHER', label: 'Autre' },
 ] as const;
 
+const epiGlovesOptions = ['Gant EcoSHIELD PF 250', 'Gant Purple Nitrile-Xtra', 'Gant Shieldskin CHEM nitrile 300'] as const;
+
+const epiRespiratoryOptions = ['FFP1', 'FFP2', 'FFP3', 'FFA1P2', 'FFABEK1P3'] as const;
+
+const epiLabCoatOptions = ['blouse en coton', 'blouse en polyester'] as const;
+
+const epiOtherOptions = ['Tablier', 'bottes', 'chaussures de sécurité'] as const;
+
+type MultiSelectOption = {
+  value: string;
+  label: string;
+};
+
+const hazardStatementOptions: readonly MultiSelectOption[] = [
+  { value: 'H200', label: 'H200 — Explosif instable' },
+  { value: 'H201', label: "H201 — Explosif ; danger d'explosion en masse" },
+  { value: 'H202', label: 'H202 — Explosif ; danger sérieux de projection' },
+  { value: 'H203', label: "H203 — Explosif ; danger d'incendie, d'effet de souffle ou de projection" },
+  { value: 'H204', label: "H204 — Danger d'incendie ou de projection" },
+  { value: 'H205', label: "H205 — Danger d'explosion en masse en cas d'incendie" },
+  { value: 'H220', label: 'H220 — Gaz extrêmement inflammable' },
+  { value: 'H221', label: 'H221 — Gaz inflammable' },
+  { value: 'H222', label: 'H222 — Aérosol extrêmement inflammable' },
+  { value: 'H223', label: 'H223 — Aérosol inflammable' },
+  { value: 'H224', label: 'H224 — Liquide et vapeurs extrêmement inflammables' },
+  { value: 'H225', label: 'H225 — Liquide et vapeurs très inflammables' },
+  { value: 'H226', label: 'H226 — Liquide et vapeurs inflammables' },
+  { value: 'H228', label: 'H228 — Matière solide inflammable' },
+  { value: 'H240', label: "H240 — Peut exploser sous l'effet de la chaleur" },
+  { value: 'H241', label: "H241 — Peut s'enflammer ou exploser sous l'effet de la chaleur" },
+  { value: 'H242', label: "H242 — Peut s'enflammer sous l'effet de la chaleur" },
+  { value: 'H250', label: "H250 — S'enflamme spontanément au contact de l'air" },
+  { value: 'H251', label: "H251 — Matière auto-échauffante ; peut s'enflammer" },
+  { value: 'H252', label: "H252 — Matière auto-échauffante en grandes quantités ; peut s'enflammer" },
+  { value: 'H260', label: "H260 — Dégage au contact de l'eau des gaz inflammables qui peuvent s'enflammer spontanément" },
+  { value: 'H261', label: "H261 — Dégage au contact de l'eau des gaz inflammables" },
+  { value: 'H270', label: 'H270 — Peut provoquer ou aggraver un incendie ; comburant' },
+  { value: 'H271', label: 'H271 — Peut provoquer un incendie ou une explosion ; comburant puissant' },
+  { value: 'H272', label: 'H272 — Peut aggraver un incendie ; comburant' },
+  { value: 'H280', label: 'H280 — Contient un gaz sous pression ; peut exploser sous l’effet de la chaleur' },
+  { value: 'H281', label: 'H281 — Contient un gaz réfrigéré ; peut causer des brûlures ou des blessures cryogéniques' },
+  { value: 'H290', label: 'H290 — Peut être corrosif pour les métaux' },
+  { value: 'H300', label: 'H300 — Mortel en cas d’ingestion' },
+  { value: 'H300 + H310', label: 'H300 + H310 — Mortel par ingestion ou par contact cutané' },
+  { value: 'H300 + H330', label: 'H300 + H330 — Mortel par ingestion ou par inhalation' },
+  { value: 'H300 + H310 + H330', label: 'H300 + H310 + H330 — Mortel par ingestion, par contact cutané ou par inhalation' },
+  { value: 'H301', label: 'H301 — Toxique en cas d’ingestion' },
+  { value: 'H301 + H311', label: 'H301 + H311 — Toxique par ingestion ou par contact cutané' },
+  { value: 'H301 + H331', label: 'H301 + H331 — Toxique par ingestion ou par inhalation' },
+  { value: 'H301 + H311 + H331', label: 'H301 + H311 + H331 — Toxique par ingestion, par contact cutané ou par inhalation' },
+  { value: 'H302', label: 'H302 — Nocif en cas d’ingestion' },
+  { value: 'H302 + H312', label: 'H302 + H312 — Nocif en cas d’ingestion ou de contact cutané' },
+  { value: 'H302 + H332', label: 'H302 + H332 — Nocif en cas d’ingestion ou d’inhalation' },
+  { value: 'H302 + H312 + H332', label: 'H302 + H312 + H332 — Nocif en cas d’ingestion, de contact cutané ou d’inhalation' },
+  { value: 'H304', label: "H304 — Peut être mortel en cas d’ingestion et de pénétration dans les voies respiratoires" },
+  { value: 'H310', label: 'H310 — Mortel par contact cutané' },
+  { value: 'H311', label: 'H311 — Toxique par contact cutané' },
+  { value: 'H312', label: 'H312 — Nocif par contact cutané' },
+  { value: 'H314', label: 'H314 — Provoque des brûlures de la peau et des lésions oculaires graves' },
+  { value: 'H315', label: 'H315 — Provoque une irritation cutanée' },
+  { value: 'H317', label: 'H317 — Peut provoquer une allergie cutanée' },
+  { value: 'H318', label: 'H318 — Provoque des lésions oculaires graves' },
+  { value: 'H319', label: 'H319 — Provoque une sévère irritation des yeux' },
+  { value: 'H330', label: 'H330 — Mortel par inhalation' },
+  { value: 'H331', label: 'H331 — Toxique par inhalation' },
+  { value: 'H332', label: 'H332 — Nocif par inhalation' },
+  { value: 'H334', label: 'H334 — Peut provoquer des symptômes allergiques ou d’asthme ou des difficultés respiratoires par inhalation' },
+  { value: 'H335', label: 'H335 — Peut irriter les voies respiratoires' },
+  { value: 'H336', label: 'H336 — Peut provoquer somnolence ou vertiges' },
+  { value: 'H340', label: 'H340 — Peut induire des anomalies génétiques' },
+  { value: 'H341', label: "H341 — Susceptible d'induire des anomalies génétiques" },
+  { value: 'H350', label: 'H350 — Peut provoquer le cancer' },
+  { value: 'H350i', label: 'H350i — Peut provoquer le cancer par inhalation' },
+  { value: 'H351', label: 'H351 — Susceptible de provoquer le cancer' },
+  { value: 'H360', label: 'H360 — Peut nuire à la fertilité ou au fœtus' },
+  { value: 'H360D', label: 'H360D — Peut nuire au fœtus' },
+  { value: 'H360Df', label: 'H360Df — Peut nuire au fœtus. Susceptible de nuire à la fertilité' },
+  { value: 'H360F', label: 'H360F — Peut nuire à la fertilité' },
+  { value: 'H360FD', label: 'H360FD — Peut nuire à la fertilité. Peut nuire au fœtus' },
+  { value: 'H360Fd', label: 'H360Fd — Peut nuire à la fertilité. Susceptible de nuire au fœtus' },
+  { value: 'H361', label: 'H361 — Susceptible de nuire à la fertilité ou au fœtus' },
+  { value: 'H361d', label: 'H361d — Susceptible de nuire au fœtus' },
+  { value: 'H361f', label: 'H361f — Susceptible de nuire à la fertilité' },
+  { value: 'H361fd', label: 'H361fd — Susceptible de nuire à la fertilité. Susceptible de nuire au fœtus' },
+  { value: 'H362', label: 'H362 — Peut être nocif pour les bébés nourris au lait maternel' },
+  { value: 'H370', label: "H370 — Risque avéré d'effets graves pour les organes" },
+  { value: 'H371', label: "H371 — Risque présumé d'effets graves pour les organes" },
+  { value: 'H372', label: "H372 — Risque avéré d'effets graves pour les organes" },
+  { value: 'H373', label: "H373 — Risque présumé d'effets graves pour les organes" },
+  { value: 'H400', label: 'H400 — Très toxique pour les organismes aquatiques' },
+  { value: 'H410', label: 'H410 — Très toxique pour les organismes aquatiques, entraîne des effets à long terme' },
+  { value: 'H411', label: 'H411 — Toxique pour les organismes aquatiques, entraîne des effets à long terme' },
+  { value: 'H412', label: 'H412 — Nocif pour les organismes aquatiques, entraîne des effets à long terme' },
+  { value: 'H413', label: 'H413 — Peut entraîner des effets néfastes à long terme pour les organismes aquatiques' },
+];
+
+function parseCsvList(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function formatCsvList(values: string[]): string {
+  const normalized = values.map((s) => s.trim()).filter(Boolean);
+  return normalized.join(', ');
+}
+
+function MultiSelectMenu(props: {
+  value: string | null | undefined;
+  onChange: (next: string) => void;
+  options: readonly MultiSelectOption[];
+  placeholder: string;
+  inputClassName: string;
+}) {
+  const { value, onChange, options, placeholder, inputClassName } = props;
+  const [open, setOpen] = React.useState(false);
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+
+  const selected = React.useMemo(() => new Set(parseCsvList(value)), [value]);
+
+  const labelByValue = React.useMemo(() => {
+    const map = new Map<string, string>();
+    options.forEach((o) => map.set(o.value, o.label));
+    return map;
+  }, [options]);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    function onPointerDown(e: MouseEvent | TouchEvent) {
+      const root = rootRef.current;
+      const target = e.target as Node | null;
+      if (!root || !target) return;
+      if (!root.contains(target)) setOpen(false);
+    }
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+    };
+  }, [open]);
+
+  const summary = React.useMemo(() => {
+    const items = Array.from(selected);
+    if (items.length === 0) return placeholder;
+    if (items.length === 1) return labelByValue.get(items[0]) ?? items[0];
+    return `${items.length} sélectionnés`;
+  }, [labelByValue, placeholder, selected]);
+
+  function toggle(option: string) {
+    const next = new Set(selected);
+    if (next.has(option)) next.delete(option);
+    else next.add(option);
+    onChange(formatCsvList(Array.from(next)));
+  }
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={
+          inputClassName +
+          ' flex items-center justify-between gap-3 text-left'
+        }
+      >
+        <span className={selected.size ? 'text-chem-on-surface' : 'text-chem-outline'}>{summary}</span>
+        <ChevronRight className={`h-4 w-4 shrink-0 text-chem-outline transition-transform ${open ? 'rotate-90' : ''}`} />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-multiselectable="true"
+          className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-chem-outline/20 bg-chem-surface-container-lowest shadow-[0px_12px_30px_rgba(13,30,37,0.10)]"
+        >
+          <div className="max-h-60 overflow-auto p-2">
+            {options.map((opt) => {
+              const checked = selected.has(opt.value);
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => toggle(opt.value)}
+                  className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left hover:bg-chem-surface-container-low transition"
+                >
+                  <div
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${
+                      checked
+                        ? 'border-chem-primary-container bg-chem-primary-container text-white'
+                        : 'border-chem-outline-variant bg-white'
+                    }`}
+                  >
+                    {checked && <CheckCircle2 className="h-3.5 w-3.5" />}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-chem-on-surface">{opt.label}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const mapLabel = (value: string, options: Array<{ value: string; label: string }>) =>
   options.find((o) => o.value === value)?.label ?? value;
 
@@ -128,7 +342,10 @@ const schema = z
     commercialName: z.string().min(2, 'Champ obligatoire'),
     chemicalName: z.string().min(2, 'Champ obligatoire'),
     synonyms: z.string().optional(),
-    casNumber: z.string().optional(),
+    casNumber: z
+      .string()
+      .trim()
+      .min(1, 'Champ obligatoire'),
     ceNumber: z.string().optional(),
     suppliers: z.string().optional(),
     supplierCatalogReference: z.string().optional(),
@@ -141,12 +358,28 @@ const schema = z
     otherIntendedUse: z.string().optional(),
     usageLocations: z.array(z.string()).min(1, 'Champ obligatoire'),
     otherLocation: z.string().optional(),
-    quantityPerManipulation: z.coerce.number({ invalid_type_error: 'Nombre requis' }).min(0, 'Nombre requis'),
-    manipulationFrequency: z.coerce.number({ invalid_type_error: 'Nombre requis' }).min(0, 'Nombre requis'),
+    quantityPerManipulation: z.preprocess(
+      (v) => (v === '' || v === null || typeof v === 'undefined' ? undefined : Number(v)),
+      z
+        .number({ required_error: 'Champ obligatoire', invalid_type_error: 'Nombre requis' })
+        .min(0, 'Nombre requis')
+        .refine((v) => Number.isFinite(v), { message: 'Nombre requis' }),
+    ),
+    manipulationFrequency: z.preprocess(
+      (v) => (v === '' || v === null || typeof v === 'undefined' ? undefined : Number(v)),
+      z
+        .number({ required_error: 'Champ obligatoire', invalid_type_error: 'Nombre requis' })
+        .min(0, 'Nombre requis')
+        .refine((v) => Number.isFinite(v), { message: 'Nombre requis' }),
+    ),
     manipulationFrequencyUnit: z.string().min(1, 'Champ obligatoire'),
     annualQuantity: z.preprocess(
       (v) => (v === '' || v === null || typeof v === 'undefined' ? undefined : Number(v)),
-      z.number({ invalid_type_error: 'Nombre requis' }).min(0, 'Nombre requis').optional(),
+      z
+        .number({ invalid_type_error: 'Nombre requis' })
+        .min(0, 'Nombre requis')
+        .refine((v) => Number.isFinite(v), { message: 'Nombre requis' })
+        .optional(),
     ),
     quantityUnit: z.string().min(1, 'Champ obligatoire'),
     physicalForm: z.enum(['LIQUID', 'POWDER', 'SOLID', 'GAS', 'OTHER']),
@@ -173,13 +406,13 @@ const schema = z
         'EXPLOSIVE',
       ]),
     ),
-    hazardStatements: z.string().optional(),
+    hazardStatements: z.string().min(1, 'Champ obligatoire'),
     isCMR: z.enum(['YES', 'NO', 'UNKNOWN']),
     cmrDetails: z.string().optional(),
     exposureRoutes: z.array(z.enum(['INHALATION', 'SKIN', 'EYE', 'INGESTION'])).min(1, 'Champ obligatoire'),
     storageConditions: z.string().min(1, 'Champ obligatoire'),
     incompatibleProducts: z.string().optional(),
-    wasteType: z.string().optional(),
+    wasteType: z.string().min(1, 'Champ obligatoire'),
 
     // SECTION 5 : Stockage
     storageClosedTemperatures: z
@@ -398,6 +631,7 @@ export default function FormPage() {
     intendedUses: [],
     usageLocations: [],
     clpHazards: [],
+    hazardStatements: '',
     exposureRoutes: [],
     collectiveProtections: [],
     physicalForm: 'LIQUID',
@@ -407,6 +641,7 @@ export default function FormPage() {
     safetyGlasses: false,
     faceMask: false,
     sdsProvided: false,
+    wasteType: '',
     quantityUnit: 'g',
     manipulationFrequencyUnit: 'fois/semaine',
 
@@ -551,8 +786,8 @@ export default function FormPage() {
     { title: 'Informations générales', icon: User, fields: ['requesterName', 'department', 'projectName', 'desiredAvailabilityDate', 'urgency', 'urgencyJustification'] as const },
     { title: 'Identification produit', icon: FlaskConical, fields: ['commercialName', 'chemicalName', 'synonyms', 'casNumber', 'ceNumber', 'suppliers', 'supplierCatalogReference', 'internalProductCode'] as const },
     { title: 'Justification et usage', icon: Target, fields: ['needJustification', 'intendedUses', 'otherIntendedUse', 'usageLocations', 'otherLocation', 'quantityPerManipulation', 'manipulationFrequency', 'manipulationFrequencyUnit', 'annualQuantity', 'quantityUnit', 'physicalForm', 'physicalFormOther', 'isFinePowder'] as const },
-    { title: 'Informations sécurité', icon: ShieldAlert, fields: ['sdsProvided', 'sdsDocumentRef', 'clpHazards', 'hazardStatements', 'isCMR', 'cmrDetails', 'exposureRoutes', 'storageConditions', 'incompatibleProducts', 'wasteType'] as const },
-    { title: 'Stockage', icon: Package, fields: ['storageClosedTemperatures', 'storageClosedTemperatureOther', 'storageOpenTemperatures', 'storageOpenTemperatureOther'] as const },
+    { title: 'Informations sécurité', icon: ShieldAlert, fields: ['sdsProvided', 'sdsDocumentRef', 'clpHazards', 'hazardStatements', 'isCMR', 'cmrDetails', 'exposureRoutes'] as const },
+    { title: 'Stockage', icon: Package, fields: ['storageClosedTemperatures', 'storageClosedTemperatureOther', 'storageOpenTemperatures', 'storageOpenTemperatureOther', 'storageConditions', 'incompatibleProducts', 'wasteType'] as const },
     { title: 'Analyse de risque', icon: FileSearch, fields: ['processDescription', 'collectiveProtections', 'otherCollectiveProtection', 'glovesType', 'labCoatType', 'safetyGlasses', 'respiratoryProtection', 'faceMask', 'otherPPE', 'organizationalMeasures', 'substitutionOptions'] as const },
     { title: 'Récapitulatif', icon: CheckCircle2, fields: [] as const },
   ];
@@ -926,7 +1161,7 @@ export default function FormPage() {
                       </div>
 
                       <div className="grid gap-8 sm:grid-cols-2">
-                        <FieldGroup label="Numéro CAS">
+                        <FieldGroup label="Numéro CAS" required error={errors.casNumber?.message}>
                           <div className="relative flex items-center">
                             <Hash className="absolute left-4 h-5 w-5 text-chem-outline" />
                             <input
@@ -1409,14 +1644,16 @@ export default function FormPage() {
                     {/* H + Exposition */}
                     <div className="grid gap-6 lg:grid-cols-2">
                       <div className="rounded-2xl bg-chem-surface-container-lowest p-6 shadow-[0px_12px_30px_rgba(13,30,37,0.04)]">
-                        <div className="mb-3 text-[11px] font-label font-bold uppercase tracking-widest text-chem-on-surface-variant">
-                          Mentions de danger (H)
-                        </div>
-                        <textarea
-                          className={inputCls + ' min-h-[120px]'}
-                          placeholder="Ex: H225, H319..."
-                          {...register('hazardStatements')}
-                        />
+                        <FieldGroup label="Mentions de danger (H)" required error={errors.hazardStatements?.message}>
+                          <input type="hidden" {...register('hazardStatements')} />
+                          <MultiSelectMenu
+                            value={watch('hazardStatements')}
+                            onChange={(next) => setValue('hazardStatements', next, { shouldValidate: true })}
+                            options={hazardStatementOptions}
+                            placeholder="Sélectionner une ou plusieurs mentions de danger"
+                            inputClassName={inputCls + ' min-h-[56px]'}
+                          />
+                        </FieldGroup>
                       </div>
 
                       <div className="rounded-2xl bg-chem-surface-container-lowest p-6 shadow-[0px_12px_30px_rgba(13,30,37,0.04)]">
@@ -1450,24 +1687,6 @@ export default function FormPage() {
                             })}
                           </div>
                         </FieldGroup>
-                      </div>
-                    </div>
-
-                    {/* Stockage */}
-                    <div className="rounded-2xl bg-chem-surface-container-lowest p-6 shadow-[0px_12px_30px_rgba(13,30,37,0.04)]">
-                      <div className="mb-4 text-sm font-headline font-bold text-chem-on-surface">Stockage & déchets</div>
-                      <div className="grid gap-5 sm:grid-cols-2">
-                        <FieldGroup label="Conditions de stockage" required error={errors.storageConditions?.message}>
-                          <input className={inputCls} placeholder="Ex: 15-25°C, à l'abri de la lumière..." {...register('storageConditions')} />
-                        </FieldGroup>
-                        <FieldGroup label="Produits incompatibles">
-                          <input className={inputCls} placeholder="Ex: Acides forts, oxydants..." {...register('incompatibleProducts')} />
-                        </FieldGroup>
-                        <div className="sm:col-span-2">
-                          <FieldGroup label="Type de déchet et Comment sera-t-il évacué ? ">
-                            <input className={inputCls} placeholder="Ex: Solvants halogénés - Code 07 01 03*" {...register('wasteType')} />
-                          </FieldGroup>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -1626,6 +1845,23 @@ export default function FormPage() {
                         </div>
                       </div>
                     </div>
+
+                    <div className="rounded-2xl bg-chem-surface-container-lowest p-6 shadow-[0px_12px_30px_rgba(13,30,37,0.04)]">
+                      <div className="mb-4 text-sm font-headline font-bold text-chem-on-surface">Stockage & déchets</div>
+                      <div className="grid gap-5 sm:grid-cols-2">
+                        <FieldGroup label="Conditions de stockage" required error={errors.storageConditions?.message}>
+                          <input className={inputCls} placeholder="Ex: 15-25°C, à l'abri de la lumière..." {...register('storageConditions')} />
+                        </FieldGroup>
+                        <FieldGroup label="Produits incompatibles">
+                          <input className={inputCls} placeholder="Ex: Acides forts, oxydants..." {...register('incompatibleProducts')} />
+                        </FieldGroup>
+                        <div className="sm:col-span-2">
+                          <FieldGroup label="Type de déchet et Comment sera-t-il évacué ?" required error={errors.wasteType?.message}>
+                            <input className={inputCls} placeholder="Ex: Solvants halogénés - Code 07 01 03*" {...register('wasteType')} />
+                          </FieldGroup>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </>
               )}
@@ -1740,16 +1976,44 @@ export default function FormPage() {
                       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
                         <div className="grid gap-4 sm:grid-cols-2">
                           <FieldGroup label="Type de gants" required error={errors.glovesType?.message}>
-                            <input className={inputCls} placeholder="Ex: Nitrile, néoprène..." {...register('glovesType')} />
+                            <input type="hidden" {...register('glovesType')} />
+                            <MultiSelectMenu
+                              value={watch('glovesType')}
+                              onChange={(next) => setValue('glovesType', next, { shouldValidate: true })}
+                              options={epiGlovesOptions.map((v) => ({ value: v, label: v }))}
+                              placeholder="Sélectionner un ou plusieurs gants"
+                              inputClassName={inputCls}
+                            />
                           </FieldGroup>
                           <FieldGroup label="Type de blouse / vêtements" required error={errors.labCoatType?.message}>
-                            <input className={inputCls} placeholder="Ex: Blouse coton, combinaison Tyvek..." {...register('labCoatType')} />
+                            <input type="hidden" {...register('labCoatType')} />
+                            <MultiSelectMenu
+                              value={watch('labCoatType')}
+                              onChange={(next) => setValue('labCoatType', next, { shouldValidate: true })}
+                              options={epiLabCoatOptions.map((v) => ({ value: v, label: v }))}
+                              placeholder="Sélectionner un ou plusieurs types"
+                              inputClassName={inputCls}
+                            />
                           </FieldGroup>
                           <FieldGroup label="Protection respiratoire">
-                            <input className={inputCls} placeholder="Ex: Masque FFP3, cartouche A2..." {...register('respiratoryProtection')} />
+                            <input type="hidden" {...register('respiratoryProtection')} />
+                            <MultiSelectMenu
+                              value={watch('respiratoryProtection')}
+                              onChange={(next) => setValue('respiratoryProtection', next, { shouldValidate: true })}
+                              options={epiRespiratoryOptions.map((v) => ({ value: v, label: v }))}
+                              placeholder="Sélectionner une ou plusieurs protections"
+                              inputClassName={inputCls}
+                            />
                           </FieldGroup>
                           <FieldGroup label="Autres EPI">
-                            <input className={inputCls} placeholder="Ex: Tablier, sur-chaussures..." {...register('otherPPE')} />
+                            <input type="hidden" {...register('otherPPE')} />
+                            <MultiSelectMenu
+                              value={watch('otherPPE')}
+                              onChange={(next) => setValue('otherPPE', next, { shouldValidate: true })}
+                              options={epiOtherOptions.map((v) => ({ value: v, label: v }))}
+                              placeholder="Sélectionner un ou plusieurs EPI"
+                              inputClassName={inputCls}
+                            />
                           </FieldGroup>
                         </div>
 
@@ -1794,7 +2058,7 @@ export default function FormPage() {
                               {watch('faceMask') && <CheckCircle2 className="h-3.5 w-3.5" />}
                             </div>
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold">Masque facial complet</div>
+                              <div className="text-sm font-semibold">Visière</div>
                               <div className={`mt-0.5 text-xs ${watch('faceMask') ? 'text-white/70' : 'text-chem-on-surface-variant'}`}>
                                 Si requis par la FDS / protocole
                               </div>
@@ -2167,7 +2431,7 @@ export default function FormPage() {
                       </div>
                     </div>
 
-                    {/* Analyse de risque + Stockage & déchets */}
+                    {/* Analyse de risque */}
                     <div className="grid gap-6 lg:grid-cols-3">
                       <div className="rounded-2xl bg-chem-surface-container-lowest p-6 shadow-[0px_12px_30px_rgba(13,30,37,0.04)] lg:col-span-2">
                         <div className="mb-5 flex items-center gap-3">
@@ -2217,7 +2481,7 @@ export default function FormPage() {
                               <span className="font-semibold">Lunettes:</span> {values.safetyGlasses ? 'Oui' : 'Non'}
                             </div>
                             <div className="mt-1 text-sm text-chem-on-surface">
-                              <span className="font-semibold">Masque facial:</span> {values.faceMask ? 'Oui' : 'Non'}
+                              <span className="font-semibold">Visière:</span> {values.faceMask ? 'Oui' : 'Non'}
                             </div>
                             <div className="mt-1 text-sm text-chem-on-surface">
                               <span className="font-semibold">Respiratoire:</span> {values.respiratoryProtection || '—'}

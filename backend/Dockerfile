@@ -27,5 +27,4 @@ RUN npx prisma generate
 EXPOSE 3001
 
 # Lancer le serveur en mode développement
-CMD ["npm", "run", "start:dev"]# Commande par défaut
 CMD ["npm", "run", "start:dev"]

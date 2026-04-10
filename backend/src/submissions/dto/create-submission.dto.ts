@@ -13,7 +13,7 @@ import {
   Min,
   ValidateIf,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 
 export enum Urgency {
   NORMAL = 'NORMAL',
@@ -123,9 +123,10 @@ export class CreateChemicalProductRequestDto {
   @IsString()
   synonyms?: string;
 
-  @IsOptional()
   @IsString()
-  casNumber?: string;
+  @IsNotEmpty()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  casNumber!: string;
 
   @IsOptional()
   @IsString()
@@ -168,11 +169,13 @@ export class CreateChemicalProductRequestDto {
   @IsNotEmpty()
   otherLocation!: string;
 
+  @Transform(({ value }) => (value === '' || value === null || typeof value === 'undefined' ? undefined : value))
   @Type(() => Number)
   @IsNumber()
   @Min(0)
   quantityPerManipulation!: number;
 
+  @Transform(({ value }) => (value === '' || value === null || typeof value === 'undefined' ? undefined : value))
   @Type(() => Number)
   @IsNumber()
   @Min(0)
@@ -219,9 +222,9 @@ export class CreateChemicalProductRequestDto {
   @IsEnum(ClpHazard, { each: true })
   clpHazards!: ClpHazard[];
 
-  @IsOptional()
   @IsString()
-  hazardStatements?: string;
+  @IsNotEmpty()
+  hazardStatements!: string;
 
   @IsEnum(CmrStatus)
   isCMR!: CmrStatus;
@@ -243,9 +246,9 @@ export class CreateChemicalProductRequestDto {
   @IsString()
   incompatibleProducts?: string;
 
-  @IsOptional()
   @IsString()
-  wasteType?: string;
+  @IsNotEmpty()
+  wasteType!: string;
 
   // Section 5 – Storage
   @IsArray()

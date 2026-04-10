@@ -1,12 +1,12 @@
-import ghs01 from '../assets/ghs/ghs01.svg';
-import ghs02 from '../assets/ghs/ghs02.svg';
-import ghs03 from '../assets/ghs/ghs03.svg';
-import ghs04 from '../assets/ghs/ghs04.svg';
-import ghs05 from '../assets/ghs/ghs05.svg';
-import ghs06 from '../assets/ghs/ghs06.svg';
-import ghs07 from '../assets/ghs/ghs07.svg';
-import ghs08 from '../assets/ghs/ghs08.svg';
-import ghs09 from '../assets/ghs/ghs09.svg';
+import ghs01 from '../assets/ghs/ghs01.png';
+import ghs02 from '../assets/ghs/ghs02.png';
+import ghs03 from '../assets/ghs/ghs03.png';
+import ghs04 from '../assets/ghs/ghs04.png';
+import ghs05 from '../assets/ghs/ghs05.png';
+import ghs06 from '../assets/ghs/ghs06.png';
+import ghs07 from '../assets/ghs/ghs07.png';
+import ghs08 from '../assets/ghs/ghs08.png';
+import ghs09 from '../assets/ghs/ghs09.png';
 
 export type ClpHazardValue =
   | 'FLAMMABLE'

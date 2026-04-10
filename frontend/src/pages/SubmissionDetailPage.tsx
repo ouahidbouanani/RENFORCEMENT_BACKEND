@@ -879,7 +879,7 @@ export default function SubmissionDetailPage() {
                   />
                   <InfoField label="Protection respiratoire" value={item.respiratoryProtection} />
                   <InfoField
-                    label="Masque facial"
+                    label="Visière"
                     value={item.faceMask ? <Badge variant="success">Oui</Badge> : <Badge variant="neutral">Non</Badge>}
                   />
                   <InfoField label="Autre EPI" value={item.otherPPE} />

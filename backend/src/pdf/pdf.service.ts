@@ -348,7 +348,7 @@ export class PdfService {
     <tr><td class="key">6.3. EPI – Blouse/vêtements de protection (type)</td><td>${esc(s.labCoatType)}</td></tr>
     <tr><td class="key">6.3. EPI – Lunettes de sécurité</td><td>${boolBadge(s.safetyGlasses)}</td></tr>
     <tr><td class="key">6.3. EPI – Protection respiratoire (type de filtre)</td><td>${esc(s.respiratoryProtection ?? '')}</td></tr>
-    <tr><td class="key">6.3. EPI – Masque facial</td><td>${boolBadge(s.faceMask)}</td></tr>
+    <tr><td class="key">6.3. EPI – Visière</td><td>${boolBadge(s.faceMask)}</td></tr>
     <tr><td class="key">6.3. EPI – Autre (préciser)</td><td>${esc(s.otherPPE ?? '')}</td></tr>
     <tr><td class="key">6.4. Mesures d'organisation (décrire)</td><td>${esc(s.organizationalMeasures ?? '')}</td></tr>
     <tr><td class="key">6.5. Options de substitution (décrire)</td><td>${esc(s.substitutionOptions ?? '')}</td></tr>
