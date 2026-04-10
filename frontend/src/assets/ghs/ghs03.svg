@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="GHS03 Comburant">
+  <title>GHS03 - Comburant</title>
+  <rect x="0" y="0" width="120" height="140" fill="#fff"/>
+  <g transform="translate(60 55) rotate(45) translate(-60 -55)">
+    <rect x="18" y="13" width="84" height="84" fill="#fff" stroke="#d92d20" stroke-width="6"/>
+  </g>
+  <g fill="#111" transform="translate(60 55)">
+    <circle cx="0" cy="18" r="16" fill="none" stroke="#111" stroke-width="6"/>
+    <path d="M0 -28 C-10 -18 -8 -10 -14 -4 C-20 2 -16 12 0 12 C16 12 20 2 14 -4 C8 -10 10 -18 0 -28 Z"/>
+    <rect x="-24" y="40" width="48" height="6" rx="3"/>
+  </g>
+  <text x="60" y="132" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" font-size="16" fill="#111">GHS 03</text>
+</svg>

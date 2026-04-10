@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+@theme {
+  /* ChemIntel Prism Colors */
+  --color-chem-primary: #000666;
+  --color-chem-primary-container: #1a237e;
+  --color-chem-on-primary-container: #8690ee;
+  --color-chem-surface: #f4faff;
+  --color-chem-surface-container: #dff1fb;
+  --color-chem-surface-container-low: #e7f6ff;
+  --color-chem-surface-container-high: #d9ebf5;
+  --color-chem-surface-container-highest: #d4e5ef;
+  --color-chem-surface-container-lowest: #ffffff;
+  --color-chem-on-surface: #0d1e25;
+  --color-chem-on-surface-variant: #454652;
+  --color-chem-outline: #767683;
+  --color-chem-outline-variant: #c6c5d4;
+  --color-chem-error: #ba1a1a;
+  --color-chem-error-container: #ffdad6;
+  --color-chem-tertiary-container: #003731;
+  --color-chem-on-tertiary-container: #3ba899;
+
+  /* Fonts */
+  --font-headline: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+}
+
 @layer components {
   .btn-primary {
     @apply px-4 py-2 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;

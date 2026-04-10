@@ -4,12 +4,35 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
   	extend: {
+  		fontFamily: {
+  			headline: ['Manrope', 'sans-serif'],
+  			body: ['Inter', 'sans-serif'],
+  			label: ['Inter', 'sans-serif'],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			// ChemIntel Prism theme
+  			'chem-primary': '#000666',
+  			'chem-primary-container': '#1a237e',
+  			'chem-on-primary-container': '#8690ee',
+  			'chem-surface': '#f4faff',
+  			'chem-surface-container': '#dff1fb',
+  			'chem-surface-container-low': '#e7f6ff',
+  			'chem-surface-container-high': '#d9ebf5',
+  			'chem-surface-container-highest': '#d4e5ef',
+  			'chem-surface-container-lowest': '#ffffff',
+  			'chem-on-surface': '#0d1e25',
+  			'chem-on-surface-variant': '#454652',
+  			'chem-outline': '#767683',
+  			'chem-outline-variant': '#c6c5d4',
+  			'chem-error': '#ba1a1a',
+  			'chem-error-container': '#ffdad6',
+  			'chem-tertiary-container': '#003731',
+  			'chem-on-tertiary-container': '#3ba899',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

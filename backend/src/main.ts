@@ -1,12 +1,22 @@
 import "dotenv/config";
-import { ValidationPipe } from '@nestjs/common';
+import { LogLevel, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import * as cookieParser from 'cookie-parser';
 
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const logLevel = (process.env.LOG_LEVEL || '').toLowerCase();
+  const logger: LogLevel[] =
+    logLevel === 'debug'
+      ? ['error', 'warn', 'log', 'debug', 'verbose']
+      : logLevel === 'verbose'
+        ? ['error', 'warn', 'log', 'verbose']
+        : logLevel === 'log'
+          ? ['error', 'warn', 'log']
+        : ['error', 'warn'];
+
+  const app = await NestFactory.create(AppModule, { logger });
 
   app.use(cookieParser());
   app.enableCors({

@@ -31,14 +31,14 @@ cd backend
 cp .env.example .env
 npm install
 npm run prisma:generate
-npm run prisma:migrate
+npx prisma db push
 npm run start:dev
 ```
 API: http://localhost:3001
 
-Identifiants admin (a changer dans `backend/.env`):
-- ADMIN_EMAIL=admin@company.com
-- ADMIN_PASSWORD=admin123456
+Creation du premier utilisateur:
+- Ouvre http://localhost:5173/admin/register
+- Cree ton compte (prenom/nom/email/mot de passe)
 
 ### 3) Frontend
 ```bash
@@ -63,3 +63,4 @@ App: http://localhost:5173
 ## Notes
 - La recherche dans MySQL depend de la collation (souvent insensible a la casse par defaut).
 - Puppeteer peut demander des dependances systeme selon ton OS. Sous Linux serveur, utilise souvent des packages Chromium.
+- Prisma: si `prisma migrate dev` te demande un reset (drift), `prisma db push` reste le chemin le plus simple en local.

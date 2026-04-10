@@ -7,14 +7,195 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Submission {
-  id                      Int      @id @default(autoincrement())
-  fullName                String   @db.VarChar(200)
-  email                   String   @db.VarChar(320)
-  department              String   @db.VarChar(120)
-  message                 String?  @db.Text
-  acceptedConfidentiality Boolean
-  acceptedTerms           Boolean
-  wantsNewsletter         Boolean  @default(false)
-  createdAt               DateTime @default(now())
+enum Urgency {
+  NORMAL
+  URGENT
+}
+
+enum IntendedUse {
+  SYNTHESIS_REAGENT
+  SOLVENT
+  REFERENCE_MATERIAL
+  STANDARD
+  CLEANING_AGENT
+  OTHER
+}
+
+enum PhysicalForm {
+  LIQUID
+  POWDER
+  SOLID
+  GAS
+  OTHER
+}
+
+enum ClpHazard {
+  FLAMMABLE
+  OXIDIZING
+  PRESSURIZED_GAS
+  CORROSIVE
+  TOXIC
+  IRRITANT
+  SENSITIZER
+  HEALTH_HAZARD
+  ENVIRONMENTAL
+  EXPLOSIVE
+}
+
+enum CmrStatus {
+  YES
+  NO
+  UNKNOWN
+}
+
+enum ExposureRoute {
+  INHALATION
+  SKIN
+  EYE
+  INGESTION
+}
+
+enum CollectiveProtection {
+  FUME_HOOD
+  CHEMICAL_HOOD_D
+  CHEMICAL_HOOD_F
+  BIOSAFETY_CABINET
+  GLOVE_BOX
+  LOCAL_EXTRACTION
+  GENERAL_VENTILATION
+  OTHER
+}
+
+enum IntrinsicRisk {
+  LOW
+  MODERATE
+  HIGH
+  VERY_HIGH
+}
+
+enum UsageRisk {
+  LOW
+  MODERATE
+  HIGH
+}
+
+enum EhsDecision {
+  APPROVED
+  APPROVED_WITH_CONDITIONS
+  PENDING
+  REJECTED
+}
+
+enum PurchasingDecision {
+  REFERENCED
+  NOT_REFERENCED
+}
+
+model ChemicalProductRequest {
+  id                        Int      @id @default(autoincrement())
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  // Section 1 – General Information
+  requesterName             String   @db.VarChar(200)
+  department                String   @db.VarChar(120)
+  projectName               String   @db.VarChar(200)
+  desiredAvailabilityDate   DateTime
+  urgency                   Urgency
+  urgencyJustification      String?  @db.Text
+
+  // Section 2 – Chemical Product Identification
+  commercialName            String   @db.VarChar(200)
+  chemicalName              String   @db.VarChar(200)
+  synonyms                  String?  @db.Text
+  casNumber                 String?  @db.VarChar(64)
+  ceNumber                  String?  @db.VarChar(64)
+  suppliers                 String?  @db.Text
+  supplierCatalogReference  String?  @db.VarChar(200)
+  internalProductCode       String?  @db.VarChar(120)
+
+  // Section 3 – Justification and Intended Use
+  needJustification         String   @db.Text
+  intendedUses              Json
+  otherIntendedUse          String?  @db.Text
+  usageLocations            Json
+  otherLocation             String?  @db.Text
+  quantityPerManipulation   Float
+  manipulationFrequency     Float
+  manipulationFrequencyUnit String?  @db.VarChar(64)
+  annualQuantity            Float?
+  quantityUnit              String?  @db.VarChar(64)
+  physicalForm              PhysicalForm
+  physicalFormOther         String?  @db.Text
+  isFinePowder              Boolean?
+
+  // Section 4 – Safety Information
+  sdsProvided                Boolean  @default(false)
+  sdsDocumentRef             String?  @db.Text
+  clpHazards                Json
+  hazardStatements          String?  @db.Text
+  isCMR                     CmrStatus
+  cmrDetails                String?  @db.Text
+  exposureRoutes            Json
+  storageConditions         String   @db.Text
+  incompatibleProducts      String?  @db.Text
+  wasteType                 String?  @db.Text
+
+  // Section 5 – Storage
+  storageClosedTemperatures       Json?
+  storageClosedTemperatureOther   String?  @db.VarChar(200)
+  storageClosedChemicalCabinet    Boolean  @default(false)
+  storageClosedRetentionTray      Boolean  @default(false)
+  storageClosedDoublePackaging    Boolean  @default(false)
+
+  storageOpenTemperatures         Json?
+  storageOpenTemperatureOther     String?  @db.VarChar(200)
+  storageOpenChemicalCabinet      Boolean  @default(false)
+  storageOpenRetentionTray        Boolean  @default(false)
+  storageOpenDoublePackaging      Boolean  @default(false)
+  storageOpenParafilmCap          Boolean  @default(false)
+
+  // Section 6 – Risk Analysis
+  processDescription        String   @db.Text
+  collectiveProtections     Json
+  otherCollectiveProtection String?  @db.Text
+  glovesType                String   @db.VarChar(120)
+  labCoatType               String   @db.VarChar(120)
+  safetyGlasses             Boolean
+  respiratoryProtection     String?  @db.VarChar(200)
+  faceMask                  Boolean
+  otherPPE                  String?  @db.Text
+  organizationalMeasures    String?  @db.Text
+  substitutionOptions       String?  @db.Text
+
+  // Section 7 – EHS Validation (Admin)
+  ehsReviewerName           String?  @db.VarChar(200)
+  sdsCompliant              Boolean?
+  intrinsicRisk             IntrinsicRisk?
+  usageRisk                 UsageRisk?
+  ehsComments               String?  @db.Text
+  ehsDecision               EhsDecision?
+  rejectionJustification    String?  @db.Text
+  ehsDecisionDate           DateTime?
+  ehsSignature               String?  @db.VarChar(200)
+
+  // Section 8 – Final Validation (Admin)
+  purchasingDecision        PurchasingDecision?
+  internalCode              String?  @db.VarChar(120)
+  purchasingJustification   String?  @db.Text
+  referencingDate           DateTime?
+  purchasingSignature        String?  @db.VarChar(200)
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  firstName    String   @db.VarChar(120)
+  lastName     String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(200)
+  passwordHash String   @db.VarChar(255)
+
+  permissions  Int      @default(3)
 }

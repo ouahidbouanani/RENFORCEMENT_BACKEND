@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="GHS07 Nocif irritant">
+  <title>GHS07 - Nocif / Irritant</title>
+  <rect x="0" y="0" width="120" height="140" fill="#fff"/>
+  <g transform="translate(60 55) rotate(45) translate(-60 -55)">
+    <rect x="18" y="13" width="84" height="84" fill="#fff" stroke="#d92d20" stroke-width="6"/>
+  </g>
+  <g fill="#111" transform="translate(60 55)">
+    <rect x="-5" y="-20" width="10" height="36" rx="5"/>
+    <circle cx="0" cy="26" r="6"/>
+  </g>
+  <text x="60" y="132" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" font-size="16" fill="#111">GHS 07</text>
+</svg>
