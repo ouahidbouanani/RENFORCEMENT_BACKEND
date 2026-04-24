@@ -1,15 +1,29 @@
+/**
+ * Module principal de l'application
+ * Importe et configure tous les contextes métier
+ */
+
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AuthModule } from './api/auth/auth.module';
-import { RealtimeModule } from './realtime/realtime.module';
-import { SubmissionsModule } from './submissions/submissions.module';
+import { AuthModule } from './contexts/auth/auth.module';
+import { SubmissionsModule } from './contexts/submissions/submissions.module';
+import { NotificationsModule } from './contexts/notifications/notifications.module';
+import { PdfExportModule } from './contexts/pdf-export/pdf-export.module';
+import { InfrastructureModule } from './core/infrastructure/infrastructure.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    // Infrastructure partagée
+    InfrastructureModule,
+
+    // Contexts métier
     AuthModule,
-    RealtimeModule,
     SubmissionsModule,
+    NotificationsModule,
+    PdfExportModule,
   ],
 })
 export class AppModule {}
